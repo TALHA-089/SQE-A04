@@ -1,0 +1,2492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Test Plan">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="G21 - Baseline Load" enabled="false">
+        <intProp name="ThreadGroup.num_threads">5</intProp>
+        <intProp name="ThreadGroup.ramp_time">10</intProp>
+        <longProp name="ThreadGroup.duration">60</longProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <intProp name="LoopController.loops">-1</intProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Baseline Analysis" enabled="false">
+          <stringProp name="HTTPSampler.domain">crystalsystemcms-production.up.railway.app</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/process-opt-api/cms/optimize/872/json</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+    &quot;process_id&quot;: &quot;872&quot;,&#xd;
+    &quot;process_name&quot;: &quot;G21 Purchase Approval Process&quot;,&#xd;
+    &quot;company&quot;: &quot;G21 AI Stress Corp&quot;,&#xd;
+    &quot;process_type&quot;: {&#xd;
+        &quot;type&quot;: &quot;manufacturing&quot;,&#xd;
+        &quot;confidence&quot;: 0.9706060045441294,&#xd;
+        &quot;strategy&quot;: &quot;parallel_production&quot;,&#xd;
+        &quot;scenario_type&quot;: null&#xd;
+    },&#xd;
+    &quot;optimization_summary&quot;: {&#xd;
+        &quot;total_suggestions&quot;: 1,&#xd;
+        &quot;potential_time_saved&quot;: &quot;0.00 hours&quot;,&#xd;
+        &quot;potential_time_saved_percentage&quot;: &quot;0.0%&quot;,&#xd;
+        &quot;cost_impact&quot;: &quot;Reduced&quot;,&#xd;
+        &quot;implementation_complexity&quot;: &quot;Medium&quot;,&#xd;
+        &quot;quick_wins_count&quot;: 1,&#xd;
+        &quot;long_term_count&quot;: 0&#xd;
+    },&#xd;
+    &quot;current_state&quot;: {&#xd;
+        &quot;total_time_hours&quot;: 9.75,&#xd;
+        &quot;total_time_minutes&quot;: 585,&#xd;
+        &quot;total_cost&quot;: 323,&#xd;
+        &quot;resource_count&quot;: 6,&#xd;
+        &quot;task_count&quot;: 8,&#xd;
+        &quot;execution_mode&quot;: &quot;sequential&quot;&#xd;
+    },&#xd;
+    &quot;optimized_state&quot;: {&#xd;
+        &quot;total_time_hours&quot;: 9.75,&#xd;
+        &quot;total_time_minutes&quot;: 585,&#xd;
+        &quot;total_cost&quot;: 230,&#xd;
+        &quot;time_saved_hours&quot;: 0,&#xd;
+        &quot;time_saved_minutes&quot;: 0,&#xd;
+        &quot;time_saved_percentage&quot;: 0,&#xd;
+        &quot;execution_mode&quot;: &quot;sequential&quot;&#xd;
+    },&#xd;
+    &quot;suggestions&quot;: [&#xd;
+        {&#xd;
+            &quot;id&quot;: &quot;opt_002&quot;,&#xd;
+            &quot;title&quot;: &quot;Optimize Resource Skill Matching&quot;,&#xd;
+            &quot;description&quot;: &quot;Better match tasks to specialist skills for improved efficiency&quot;,&#xd;
+            &quot;type&quot;: &quot;resource_optimization&quot;,&#xd;
+            &quot;category&quot;: &quot;quick_win&quot;,&#xd;
+            &quot;impact&quot;: {&#xd;
+                &quot;time_saved&quot;: &quot;0 hours&quot;,&#xd;
+                &quot;cost_impact&quot;: &quot;Potential cost reduction through better matching&quot;,&#xd;
+                &quot;quality_improvement&quot;: &quot;Higher quality through specialized assignments&quot;&#xd;
+            },&#xd;
+            &quot;implementation&quot;: {&#xd;
+                &quot;difficulty_level&quot;: 1,&#xd;
+                &quot;difficulty_stars&quot;: &quot;⭐&quot;,&#xd;
+                &quot;risk_level&quot;: &quot;LOW&quot;,&#xd;
+                &quot;estimated_time&quot;: &quot;1 week&quot;&#xd;
+            },&#xd;
+            &quot;status&quot;: &quot;pending&quot;,&#xd;
+            &quot;can_implement_independently&quot;: true&#xd;
+        }&#xd;
+    ],&#xd;
+    &quot;task_assignments&quot;: [&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Submit Purchase Request&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3373&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;G21 Purchase Requester&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1283&quot;,&#xd;
+            &quot;hourly_rate&quot;: 18,&#xd;
+            &quot;duration_hours&quot;: 0.25,&#xd;
+            &quot;duration_minutes&quot;: 15,&#xd;
+            &quot;start_time&quot;: 0,&#xd;
+            &quot;end_time&quot;: 0.25,&#xd;
+            &quot;cost&quot;: 4.5&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1266&quot;,&#xd;
+            &quot;hourly_rate&quot;: 20,&#xd;
+            &quot;duration_hours&quot;: 1,&#xd;
+            &quot;duration_minutes&quot;: 60,&#xd;
+            &quot;start_time&quot;: 0.25,&#xd;
+            &quot;end_time&quot;: 1.25,&#xd;
+            &quot;cost&quot;: 20&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3375&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1285&quot;,&#xd;
+            &quot;hourly_rate&quot;: 30,&#xd;
+            &quot;duration_hours&quot;: 0.75,&#xd;
+            &quot;duration_minutes&quot;: 45,&#xd;
+            &quot;start_time&quot;: 1.25,&#xd;
+            &quot;end_time&quot;: 2,&#xd;
+            &quot;cost&quot;: 22.5&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1262&quot;,&#xd;
+            &quot;hourly_rate&quot;: 18,&#xd;
+            &quot;duration_hours&quot;: 3,&#xd;
+            &quot;duration_minutes&quot;: 180,&#xd;
+            &quot;start_time&quot;: 2,&#xd;
+            &quot;end_time&quot;: 5,&#xd;
+            &quot;cost&quot;: 54&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1266&quot;,&#xd;
+            &quot;hourly_rate&quot;: 20,&#xd;
+            &quot;duration_hours&quot;: 2,&#xd;
+            &quot;duration_minutes&quot;: 120,&#xd;
+            &quot;start_time&quot;: 5,&#xd;
+            &quot;end_time&quot;: 7,&#xd;
+            &quot;cost&quot;: 40&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3380&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;G21 Procurement Officer&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1286&quot;,&#xd;
+            &quot;hourly_rate&quot;: 28,&#xd;
+            &quot;duration_hours&quot;: 0.5,&#xd;
+            &quot;duration_minutes&quot;: 30,&#xd;
+            &quot;start_time&quot;: 7,&#xd;
+            &quot;end_time&quot;: 7.5,&#xd;
+            &quot;cost&quot;: 14&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Delivery Confirmation&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3381&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;G21 Operations Supervisor&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1288&quot;,&#xd;
+            &quot;hourly_rate&quot;: 35,&#xd;
+            &quot;duration_hours&quot;: 1.5,&#xd;
+            &quot;duration_minutes&quot;: 90,&#xd;
+            &quot;start_time&quot;: 7.5,&#xd;
+            &quot;end_time&quot;: 9,&#xd;
+            &quot;cost&quot;: 52.5&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3382&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1285&quot;,&#xd;
+            &quot;hourly_rate&quot;: 30,&#xd;
+            &quot;duration_hours&quot;: 0.75,&#xd;
+            &quot;duration_minutes&quot;: 45,&#xd;
+            &quot;start_time&quot;: 9,&#xd;
+            &quot;end_time&quot;: 9.75,&#xd;
+            &quot;cost&quot;: 22.5&#xd;
+        }&#xd;
+    ],&#xd;
+    &quot;network_diagram&quot;: {&#xd;
+        &quot;start&quot;: {&#xd;
+            &quot;type&quot;: &quot;start&quot;,&#xd;
+            &quot;label&quot;: &quot;Start&quot;,&#xd;
+            &quot;time&quot;: 0&#xd;
+        },&#xd;
+        &quot;stages&quot;: [&#xd;
+            {&#xd;
+                &quot;stage&quot;: 1,&#xd;
+                &quot;time&quot;: 0,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 5,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3373&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Submit Purchase Request&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Purchase Requester&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.25,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.25,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3375&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.75,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3380&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Procurement Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.5,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.5,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 1: 5 task(s) active at t=0.00h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 2,&#xd;
+                &quot;time&quot;: 0.25,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 4,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;progress&quot;: 25,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3375&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.75,&#xd;
+                        &quot;progress&quot;: 33.33333333333333,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 8.333333333333332,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3380&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Procurement Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.5,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.5,&#xd;
+                        &quot;progress&quot;: 50,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 2: 4 task(s) active at t=0.25h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 3,&#xd;
+                &quot;time&quot;: 0.5,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 3,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;progress&quot;: 50,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3375&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.75,&#xd;
+                        &quot;progress&quot;: 66.66666666666666,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 16.666666666666664,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 3: 3 task(s) active at t=0.50h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 4,&#xd;
+                &quot;time&quot;: 0.75,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 3,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;progress&quot;: 75,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 25,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3382&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0.75,&#xd;
+                        &quot;end_time&quot;: 1.5,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 4: 3 task(s) active at t=0.75h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 5,&#xd;
+                &quot;time&quot;: 1,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 3,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 33.33333333333333,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 2,&#xd;
+                        &quot;start_time&quot;: 1,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3382&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0.75,&#xd;
+                        &quot;end_time&quot;: 1.5,&#xd;
+                        &quot;progress&quot;: 33.33333333333333,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 5: 3 task(s) active at t=1.00h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 6,&#xd;
+                &quot;time&quot;: 1.5,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 2,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 50,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 2,&#xd;
+                        &quot;start_time&quot;: 1,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 25,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 6: 2 task(s) active at t=1.50h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 7,&#xd;
+                &quot;time&quot;: 3,&#xd;
+                &quot;execution_type&quot;: &quot;sequential&quot;,&#xd;
+                &quot;active_task_count&quot;: 1,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3381&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Delivery Confirmation&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Operations Supervisor&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1.5,&#xd;
+                        &quot;start_time&quot;: 3,&#xd;
+                        &quot;end_time&quot;: 4.5,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: true&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 7: 1 task(s) active at t=3.00h&quot;&#xd;
+            }&#xd;
+        ],&#xd;
+        &quot;finish&quot;: {&#xd;
+            &quot;type&quot;: &quot;finish&quot;,&#xd;
+            &quot;label&quot;: &quot;Finish&quot;,&#xd;
+            &quot;time&quot;: 4.5&#xd;
+        }&#xd;
+    },&#xd;
+    &quot;parallel_execution&quot;: {&#xd;
+        &quot;enabled&quot;: false,&#xd;
+        &quot;execution_pattern&quot;: {&#xd;
+            &quot;total_tasks&quot;: 8,&#xd;
+            &quot;parallel_tasks_count&quot;: 0,&#xd;
+            &quot;sequential_tasks_count&quot;: 8,&#xd;
+            &quot;execution_mode&quot;: &quot;fully_sequential&quot;,&#xd;
+            &quot;unscheduled_tasks_count&quot;: 0,&#xd;
+            &quot;description&quot;: &quot;All tasks run sequentially (one at a time)&quot;&#xd;
+        },&#xd;
+        &quot;parallel_groups&quot;: [],&#xd;
+        &quot;sequential_tasks&quot;: [&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3373&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Submit Purchase Request&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;G21 Purchase Requester&quot;,&#xd;
+                &quot;duration_hours&quot;: 0.25,&#xd;
+                &quot;start_time&quot;: 0,&#xd;
+                &quot;end_time&quot;: 0.25,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;BPMN dependencies prevent parallelism: 3373&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                &quot;duration_hours&quot;: 1,&#xd;
+                &quot;start_time&quot;: 0,&#xd;
+                &quot;end_time&quot;: 1,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;BPMN dependencies prevent parallelism: 3373&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3375&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                &quot;duration_hours&quot;: 0.75,&#xd;
+                &quot;start_time&quot;: 0,&#xd;
+                &quot;end_time&quot;: 0.75,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;BPMN dependencies prevent parallelism: 3374, 3373&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                &quot;duration_hours&quot;: 3,&#xd;
+                &quot;start_time&quot;: 0,&#xd;
+                &quot;end_time&quot;: 3,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;BPMN dependencies prevent parallelism: 3374, 3378, 3375, 3373&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3380&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;G21 Procurement Officer&quot;,&#xd;
+                &quot;duration_hours&quot;: 0.5,&#xd;
+                &quot;start_time&quot;: 0,&#xd;
+                &quot;end_time&quot;: 0.5,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;BPMN dependencies prevent parallelism: 3380, 3373, 3379&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3382&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                &quot;duration_hours&quot;: 0.75,&#xd;
+                &quot;start_time&quot;: 0.75,&#xd;
+                &quot;end_time&quot;: 1.5,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;Must wait for dependencies: G21 Submit Purchase Request&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                &quot;duration_hours&quot;: 2,&#xd;
+                &quot;start_time&quot;: 1,&#xd;
+                &quot;end_time&quot;: 3,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;Must wait for dependencies: G21 Compliance Approval, G21 Finance Budget Check, G21 Submit Purchase Request, G21 Vendor Quote Collection&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3381&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Delivery Confirmation&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;G21 Operations Supervisor&quot;,&#xd;
+                &quot;duration_hours&quot;: 1.5,&#xd;
+                &quot;start_time&quot;: 3,&#xd;
+                &quot;end_time&quot;: 4.5,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;Must wait for dependencies: G21 Compliance Approval, G21 Generate Purchase Order, G21 Submit Purchase Request, G21 Vendor Quote Collection&quot;&#xd;
+            }&#xd;
+        ],&#xd;
+        &quot;total_parallel_tasks&quot;: 0,&#xd;
+        &quot;total_sequential_tasks&quot;: 8,&#xd;
+        &quot;execution_steps&quot;: [&#xd;
+            {&#xd;
+                &quot;step&quot;: 1,&#xd;
+                &quot;time&quot;: 0,&#xd;
+                &quot;active_task_count&quot;: 1,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Submit Purchase Request&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Purchase Requester&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.25,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.25,&#xd;
+                        &quot;remaining_time&quot;: 0.25&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 1: 1 task(s) running in parallel at t=0.00h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 2,&#xd;
+                &quot;time&quot;: 0.25,&#xd;
+                &quot;active_task_count&quot;: 4,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Procurement Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.5,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.5,&#xd;
+                        &quot;remaining_time&quot;: 0.25&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.75,&#xd;
+                        &quot;remaining_time&quot;: 0.5&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;remaining_time&quot;: 0.75&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 2.75&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 2: 4 task(s) running in parallel at t=0.25h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 3,&#xd;
+                &quot;time&quot;: 0.5,&#xd;
+                &quot;active_task_count&quot;: 3,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.75,&#xd;
+                        &quot;remaining_time&quot;: 0.25&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;remaining_time&quot;: 0.5&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 2.5&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 3: 3 task(s) running in parallel at t=0.50h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 4,&#xd;
+                &quot;time&quot;: 0.75,&#xd;
+                &quot;active_task_count&quot;: 2,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;remaining_time&quot;: 0.25&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 2.25&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 4: 2 task(s) running in parallel at t=0.75h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 5,&#xd;
+                &quot;time&quot;: 1,&#xd;
+                &quot;active_task_count&quot;: 2,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0.75,&#xd;
+                        &quot;end_time&quot;: 1.5,&#xd;
+                        &quot;remaining_time&quot;: 0.5&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 2&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 5: 2 task(s) running in parallel at t=1.00h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 6,&#xd;
+                &quot;time&quot;: 1.5,&#xd;
+                &quot;active_task_count&quot;: 2,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 1.5&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 2,&#xd;
+                        &quot;start_time&quot;: 1,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 1.5&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 6: 2 task(s) running in parallel at t=1.50h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 7,&#xd;
+                &quot;time&quot;: 3,&#xd;
+                &quot;active_task_count&quot;: 1,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 2,&#xd;
+                        &quot;start_time&quot;: 1,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 0&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 7: 1 task(s) running in parallel at t=3.00h&quot;&#xd;
+            }&#xd;
+        ],&#xd;
+        &quot;total_steps&quot;: 7&#xd;
+    },&#xd;
+    &quot;constraints&quot;: {&#xd;
+        &quot;dependencies&quot;: [],&#xd;
+        &quot;resource_limitations&quot;: [&#xd;
+            &quot;G21 Purchase Requester: 8.0 hours/day&quot;,&#xd;
+            &quot;Quality Assurance Inspector: 8.0 hours/day&quot;,&#xd;
+            &quot;G21 Finance Officer: 8.0 hours/day&quot;,&#xd;
+            &quot;Order Entry Specialist: 8.0 hours/day&quot;,&#xd;
+            &quot;G21 Procurement Officer: 8.0 hours/day&quot;,&#xd;
+            &quot;G21 Operations Supervisor: 8.0 hours/day&quot;&#xd;
+        ],&#xd;
+        &quot;skill_requirements&quot;: [&#xd;
+            &quot;G21 Submit Purchase Request requires G21 Purchase Requester&quot;,&#xd;
+            &quot;G21 Manager Review requires Quality Assurance Inspector&quot;,&#xd;
+            &quot;G21 Finance Budget Check requires G21 Finance Officer&quot;,&#xd;
+            &quot;G21 Vendor Quote Collection requires Order Entry Specialist&quot;,&#xd;
+            &quot;G21 Compliance Approval requires Quality Assurance Inspector&quot;,&#xd;
+            &quot;G21 Generate Purchase Order requires G21 Procurement Officer&quot;,&#xd;
+            &quot;G21 Delivery Confirmation requires G21 Operations Supervisor&quot;,&#xd;
+            &quot;G21 Payment Processing requires G21 Finance Officer&quot;&#xd;
+        ]&#xd;
+    },&#xd;
+    &quot;risks&quot;: [&#xd;
+        {&#xd;
+            &quot;risk&quot;: &quot;Quality Degradation&quot;,&#xd;
+            &quot;probability&quot;: &quot;Medium&quot;,&#xd;
+            &quot;impact&quot;: &quot;High&quot;,&#xd;
+            &quot;mitigation&quot;: &quot;Implement quality checkpoints and random audits&quot;&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;risk&quot;: &quot;Staff Resistance to Change&quot;,&#xd;
+            &quot;probability&quot;: &quot;High&quot;,&#xd;
+            &quot;impact&quot;: &quot;Medium&quot;,&#xd;
+            &quot;mitigation&quot;: &quot;Involve staff in design, provide training, gradual rollout&quot;&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;risk&quot;: &quot;Coordination Failures&quot;,&#xd;
+            &quot;probability&quot;: &quot;Low&quot;,&#xd;
+            &quot;impact&quot;: &quot;High&quot;,&#xd;
+            &quot;mitigation&quot;: &quot;Regular sync meetings and clear communication protocols&quot;&#xd;
+        }&#xd;
+    ],&#xd;
+    &quot;improvements&quot;: {&#xd;
+        &quot;time_efficiency&quot;: {&#xd;
+            &quot;improvement&quot;: &quot;0.0% faster&quot;,&#xd;
+            &quot;method&quot;: &quot;Parallel task execution&quot;,&#xd;
+            &quot;description&quot;: &quot;Running independent tasks simultaneously instead of sequentially reduces total process time&quot;&#xd;
+        },&#xd;
+        &quot;cost_efficiency&quot;: {&#xd;
+            &quot;total_savings&quot;: 93,&#xd;
+            &quot;total_savings_formatted&quot;: &quot;$93.00&quot;,&#xd;
+            &quot;breakdown&quot;: {&#xd;
+                &quot;job_resolution_savings&quot;: {&#xd;
+                    &quot;amount&quot;: 0,&#xd;
+                    &quot;amount_formatted&quot;: &quot;$0.00&quot;,&#xd;
+                    &quot;percentage&quot;: 0,&#xd;
+                    &quot;method&quot;: &quot;Removing redundant parallel job assignments&quot;,&#xd;
+                    &quot;description&quot;: &quot;When multiple jobs were assigned to a single task (working in parallel), we kept only the best-fit job(s) and removed redundant ones&quot;,&#xd;
+                    &quot;tasks_optimized&quot;: 0,&#xd;
+                    &quot;details&quot;: []&#xd;
+                },&#xd;
+                &quot;job_replacement_savings&quot;: {&#xd;
+                    &quot;amount&quot;: 93,&#xd;
+                    &quot;amount_formatted&quot;: &quot;$93.00&quot;,&#xd;
+                    &quot;percentage&quot;: 28.79,&#xd;
+                    &quot;method&quot;: &quot;Replacing jobs with cheaper qualified alternatives&quot;,&#xd;
+                    &quot;description&quot;: &quot;Finding jobs with lower hourly rates that still meet the required skill threshold (≥90% match)&quot;,&#xd;
+                    &quot;tasks_optimized&quot;: 3,&#xd;
+                    &quot;details&quot;: [&#xd;
+                        {&#xd;
+                            &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                            &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                            &quot;optimization_type&quot;: &quot;job_replacement&quot;,&#xd;
+                            &quot;savings&quot;: 25,&#xd;
+                            &quot;original_job&quot;: &quot;G21 Department Manager&quot;,&#xd;
+                            &quot;original_rate&quot;: 45,&#xd;
+                            &quot;new_job&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                            &quot;new_rate&quot;: 20,&#xd;
+                            &quot;explanation&quot;: &quot;Replaced &apos;G21 Department Manager&apos; ($45/hr) with cheaper qualified job &apos;Quality Assurance Inspector&apos; ($20/hr)&quot;&#xd;
+                        },&#xd;
+                        {&#xd;
+                            &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                            &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                            &quot;optimization_type&quot;: &quot;job_replacement&quot;,&#xd;
+                            &quot;savings&quot;: 18,&#xd;
+                            &quot;original_job&quot;: &quot;G21 Vendor Coordinator&quot;,&#xd;
+                            &quot;original_rate&quot;: 24,&#xd;
+                            &quot;new_job&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                            &quot;new_rate&quot;: 18,&#xd;
+                            &quot;explanation&quot;: &quot;Replaced &apos;G21 Vendor Coordinator&apos; ($24/hr) with cheaper qualified job &apos;Order Entry Specialist&apos; ($18/hr)&quot;&#xd;
+                        },&#xd;
+                        {&#xd;
+                            &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+                            &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                            &quot;optimization_type&quot;: &quot;job_replacement&quot;,&#xd;
+                            &quot;savings&quot;: 50,&#xd;
+                            &quot;original_job&quot;: &quot;G21 Department Manager&quot;,&#xd;
+                            &quot;original_rate&quot;: 45,&#xd;
+                            &quot;new_job&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                            &quot;new_rate&quot;: 20,&#xd;
+                            &quot;explanation&quot;: &quot;Replaced &apos;G21 Department Manager&apos; ($45/hr) with cheaper qualified job &apos;Quality Assurance Inspector&apos; ($20/hr)&quot;&#xd;
+                        }&#xd;
+                    ]&#xd;
+                }&#xd;
+            }&#xd;
+        },&#xd;
+        &quot;resource_utilization&quot;: {&#xd;
+            &quot;improvement&quot;: &quot;Improved&quot;,&#xd;
+            &quot;method&quot;: &quot;Parallel execution and skill-based assignment&quot;,&#xd;
+            &quot;description&quot;: &quot;Resources are utilized more efficiently through parallel task execution and matching tasks to specialists with the best skill fit&quot;&#xd;
+        },&#xd;
+        &quot;process_flexibility&quot;: {&#xd;
+            &quot;improvement&quot;: &quot;Enhanced&quot;,&#xd;
+            &quot;method&quot;: &quot;1:1 task-job relationship&quot;,&#xd;
+            &quot;description&quot;: &quot;Clear accountability with each task assigned to exactly one qualified job, making the process easier to manage and scale&quot;&#xd;
+        },&#xd;
+        &quot;summary&quot;: {&#xd;
+            &quot;time_saved&quot;: &quot;0.0%&quot;,&#xd;
+            &quot;cost_saved&quot;: &quot;$93.00&quot;,&#xd;
+            &quot;optimization_methods&quot;: [&#xd;
+                &quot;Job replacement: found cheaper alternatives ($93.00 saved)&quot;&#xd;
+            ]&#xd;
+        }&#xd;
+    },&#xd;
+    &quot;job_resolution&quot;: {&#xd;
+        &quot;enabled&quot;: true,&#xd;
+        &quot;description&quot;: &quot;Multi-job tasks have been resolved to maintain 1:1 task-job relationship&quot;,&#xd;
+        &quot;summary&quot;: {&#xd;
+            &quot;total_tasks_analyzed&quot;: 8,&#xd;
+            &quot;single_job_tasks&quot;: 8,&#xd;
+            &quot;best_fit_resolved&quot;: 0,&#xd;
+            &quot;split_into_subtasks&quot;: 0,&#xd;
+            &quot;total_sub_tasks_created&quot;: 0,&#xd;
+            &quot;total_jobs_removed&quot;: 0,&#xd;
+            &quot;best_fit_threshold&quot;: &quot;90%&quot;&#xd;
+        },&#xd;
+        &quot;cost_savings&quot;: {&#xd;
+            &quot;before_resolution_cost&quot;: 323,&#xd;
+            &quot;after_resolution_cost&quot;: 323,&#xd;
+            &quot;total_savings&quot;: 0,&#xd;
+            &quot;savings_percentage&quot;: 0,&#xd;
+            &quot;calculation_method&quot;: &quot;Sum of (all assigned jobs hourly rates × task duration) vs (kept job hourly rate × task duration)&quot;&#xd;
+        },&#xd;
+        &quot;resolutions&quot;: [&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3373,&#xd;
+                &quot;task_name&quot;: &quot;G21 Submit Purchase Request&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 4.5,&#xd;
+                    &quot;after_cost&quot;: 4.5,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 0.25&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3374,&#xd;
+                &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 45,&#xd;
+                    &quot;after_cost&quot;: 45,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 1&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3375,&#xd;
+                &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 22.5,&#xd;
+                    &quot;after_cost&quot;: 22.5,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 0.75&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3378,&#xd;
+                &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 72,&#xd;
+                    &quot;after_cost&quot;: 72,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 3&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3379,&#xd;
+                &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 90,&#xd;
+                    &quot;after_cost&quot;: 90,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 2&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3380,&#xd;
+                &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 14,&#xd;
+                    &quot;after_cost&quot;: 14,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 0.5&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3381,&#xd;
+                &quot;task_name&quot;: &quot;G21 Delivery Confirmation&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 52.5,&#xd;
+                    &quot;after_cost&quot;: 52.5,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 1.5&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3382,&#xd;
+                &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 22.5,&#xd;
+                    &quot;after_cost&quot;: 22.5,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 0.75&#xd;
+                }&#xd;
+            }&#xd;
+        ]&#xd;
+    },&#xd;
+    &quot;cost_optimization&quot;: {&#xd;
+        &quot;enabled&quot;: true,&#xd;
+        &quot;description&quot;: &quot;Jobs have been replaced with cheaper alternatives that meet skill requirements&quot;,&#xd;
+        &quot;summary&quot;: {&#xd;
+            &quot;original_total_cost&quot;: 323,&#xd;
+            &quot;optimized_total_cost&quot;: 230,&#xd;
+            &quot;total_savings&quot;: 93,&#xd;
+            &quot;savings_percentage&quot;: 28.79,&#xd;
+            &quot;tasks_analyzed&quot;: 8,&#xd;
+            &quot;tasks_optimized&quot;: 3,&#xd;
+            &quot;skill_match_threshold&quot;: &quot;90%&quot;&#xd;
+        },&#xd;
+        &quot;replacements&quot;: [&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                &quot;original_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1284,&#xd;
+                    &quot;name&quot;: &quot;G21 Department Manager&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 45&#xd;
+                },&#xd;
+                &quot;new_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1266,&#xd;
+                    &quot;name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 20&#xd;
+                },&#xd;
+                &quot;task_duration_hours&quot;: 1,&#xd;
+                &quot;cost_savings&quot;: 25,&#xd;
+                &quot;reason&quot;: &quot;Found cheaper qualified job: $20/hr vs $45/hr&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                &quot;original_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1287,&#xd;
+                    &quot;name&quot;: &quot;G21 Vendor Coordinator&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 24&#xd;
+                },&#xd;
+                &quot;new_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1262,&#xd;
+                    &quot;name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 18&#xd;
+                },&#xd;
+                &quot;task_duration_hours&quot;: 3,&#xd;
+                &quot;cost_savings&quot;: 18,&#xd;
+                &quot;reason&quot;: &quot;Found cheaper qualified job: $18/hr vs $24/hr&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                &quot;original_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1284,&#xd;
+                    &quot;name&quot;: &quot;G21 Department Manager&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 45&#xd;
+                },&#xd;
+                &quot;new_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1266,&#xd;
+                    &quot;name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 20&#xd;
+                },&#xd;
+                &quot;task_duration_hours&quot;: 2,&#xd;
+                &quot;cost_savings&quot;: 50,&#xd;
+                &quot;reason&quot;: &quot;Found cheaper qualified job: $20/hr vs $45/hr&quot;&#xd;
+            }&#xd;
+        ]&#xd;
+    }&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Cookie</stringProp>
+                <stringProp name="Header.value">access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEyMiwiZW1haWwiOiIwMS0xMzEyMzItMDUzQGNyeXN0YWxzeXN0ZW0uY29tIiwicm9sZSI6Ik5PUk1BTF9VU0VSIiwibmFtZSI6IjAxLTEzMTIzMi0wNTMiLCJpYXQiOjE3Nzg4ODI5ODEsImV4cCI6MTc3OTQ4Nzc4MX0.jAWlbll5geLO7LtXYQKbB-NQCfYO93SuNrsUiwQtAoA</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer">
+            <stringProp name="ConstantTimer.delay">5000</stringProp>
+          </ConstantTimer>
+          <hashTree/>
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="false">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="G21 - Medium Spike" enabled="false">
+        <intProp name="ThreadGroup.num_threads">25</intProp>
+        <intProp name="ThreadGroup.ramp_time">5</intProp>
+        <longProp name="ThreadGroup.duration">120</longProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <intProp name="LoopController.loops">-1</intProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Medium Spike Analysis" enabled="false">
+          <stringProp name="HTTPSampler.domain">crystalsystemcms-production.up.railway.app</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+      </hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="G21 - High Spike" enabled="false">
+        <intProp name="ThreadGroup.num_threads">50</intProp>
+        <intProp name="ThreadGroup.ramp_time">5</intProp>
+        <longProp name="ThreadGroup.duration">120</longProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <intProp name="LoopController.loops">-1</intProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="High Spike Analysis" enabled="false">
+          <stringProp name="HTTPSampler.domain">crystalsystemcms-production.up.railway.app</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+      </hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="G21 - Extreme Spike">
+        <intProp name="ThreadGroup.num_threads">60</intProp>
+        <intProp name="ThreadGroup.ramp_time">60</intProp>
+        <longProp name="ThreadGroup.duration">120</longProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <intProp name="LoopController.loops">-1</intProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Extreme Spike Analysis">
+          <stringProp name="HTTPSampler.domain">crystalsystemcms-production.up.railway.app</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/process-opt-api/cms/optimize/872/json</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+    &quot;process_id&quot;: &quot;872&quot;,&#xd;
+    &quot;process_name&quot;: &quot;G21 Purchase Approval Process&quot;,&#xd;
+    &quot;company&quot;: &quot;G21 AI Stress Corp&quot;,&#xd;
+    &quot;process_type&quot;: {&#xd;
+        &quot;type&quot;: &quot;manufacturing&quot;,&#xd;
+        &quot;confidence&quot;: 0.9706060045441294,&#xd;
+        &quot;strategy&quot;: &quot;parallel_production&quot;,&#xd;
+        &quot;scenario_type&quot;: null&#xd;
+    },&#xd;
+    &quot;optimization_summary&quot;: {&#xd;
+        &quot;total_suggestions&quot;: 1,&#xd;
+        &quot;potential_time_saved&quot;: &quot;0.00 hours&quot;,&#xd;
+        &quot;potential_time_saved_percentage&quot;: &quot;0.0%&quot;,&#xd;
+        &quot;cost_impact&quot;: &quot;Reduced&quot;,&#xd;
+        &quot;implementation_complexity&quot;: &quot;Medium&quot;,&#xd;
+        &quot;quick_wins_count&quot;: 1,&#xd;
+        &quot;long_term_count&quot;: 0&#xd;
+    },&#xd;
+    &quot;current_state&quot;: {&#xd;
+        &quot;total_time_hours&quot;: 9.75,&#xd;
+        &quot;total_time_minutes&quot;: 585,&#xd;
+        &quot;total_cost&quot;: 323,&#xd;
+        &quot;resource_count&quot;: 6,&#xd;
+        &quot;task_count&quot;: 8,&#xd;
+        &quot;execution_mode&quot;: &quot;sequential&quot;&#xd;
+    },&#xd;
+    &quot;optimized_state&quot;: {&#xd;
+        &quot;total_time_hours&quot;: 9.75,&#xd;
+        &quot;total_time_minutes&quot;: 585,&#xd;
+        &quot;total_cost&quot;: 230,&#xd;
+        &quot;time_saved_hours&quot;: 0,&#xd;
+        &quot;time_saved_minutes&quot;: 0,&#xd;
+        &quot;time_saved_percentage&quot;: 0,&#xd;
+        &quot;execution_mode&quot;: &quot;sequential&quot;&#xd;
+    },&#xd;
+    &quot;suggestions&quot;: [&#xd;
+        {&#xd;
+            &quot;id&quot;: &quot;opt_002&quot;,&#xd;
+            &quot;title&quot;: &quot;Optimize Resource Skill Matching&quot;,&#xd;
+            &quot;description&quot;: &quot;Better match tasks to specialist skills for improved efficiency&quot;,&#xd;
+            &quot;type&quot;: &quot;resource_optimization&quot;,&#xd;
+            &quot;category&quot;: &quot;quick_win&quot;,&#xd;
+            &quot;impact&quot;: {&#xd;
+                &quot;time_saved&quot;: &quot;0 hours&quot;,&#xd;
+                &quot;cost_impact&quot;: &quot;Potential cost reduction through better matching&quot;,&#xd;
+                &quot;quality_improvement&quot;: &quot;Higher quality through specialized assignments&quot;&#xd;
+            },&#xd;
+            &quot;implementation&quot;: {&#xd;
+                &quot;difficulty_level&quot;: 1,&#xd;
+                &quot;difficulty_stars&quot;: &quot;⭐&quot;,&#xd;
+                &quot;risk_level&quot;: &quot;LOW&quot;,&#xd;
+                &quot;estimated_time&quot;: &quot;1 week&quot;&#xd;
+            },&#xd;
+            &quot;status&quot;: &quot;pending&quot;,&#xd;
+            &quot;can_implement_independently&quot;: true&#xd;
+        }&#xd;
+    ],&#xd;
+    &quot;task_assignments&quot;: [&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Submit Purchase Request&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3373&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;G21 Purchase Requester&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1283&quot;,&#xd;
+            &quot;hourly_rate&quot;: 18,&#xd;
+            &quot;duration_hours&quot;: 0.25,&#xd;
+            &quot;duration_minutes&quot;: 15,&#xd;
+            &quot;start_time&quot;: 0,&#xd;
+            &quot;end_time&quot;: 0.25,&#xd;
+            &quot;cost&quot;: 4.5&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1266&quot;,&#xd;
+            &quot;hourly_rate&quot;: 20,&#xd;
+            &quot;duration_hours&quot;: 1,&#xd;
+            &quot;duration_minutes&quot;: 60,&#xd;
+            &quot;start_time&quot;: 0.25,&#xd;
+            &quot;end_time&quot;: 1.25,&#xd;
+            &quot;cost&quot;: 20&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3375&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1285&quot;,&#xd;
+            &quot;hourly_rate&quot;: 30,&#xd;
+            &quot;duration_hours&quot;: 0.75,&#xd;
+            &quot;duration_minutes&quot;: 45,&#xd;
+            &quot;start_time&quot;: 1.25,&#xd;
+            &quot;end_time&quot;: 2,&#xd;
+            &quot;cost&quot;: 22.5&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1262&quot;,&#xd;
+            &quot;hourly_rate&quot;: 18,&#xd;
+            &quot;duration_hours&quot;: 3,&#xd;
+            &quot;duration_minutes&quot;: 180,&#xd;
+            &quot;start_time&quot;: 2,&#xd;
+            &quot;end_time&quot;: 5,&#xd;
+            &quot;cost&quot;: 54&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1266&quot;,&#xd;
+            &quot;hourly_rate&quot;: 20,&#xd;
+            &quot;duration_hours&quot;: 2,&#xd;
+            &quot;duration_minutes&quot;: 120,&#xd;
+            &quot;start_time&quot;: 5,&#xd;
+            &quot;end_time&quot;: 7,&#xd;
+            &quot;cost&quot;: 40&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3380&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;G21 Procurement Officer&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1286&quot;,&#xd;
+            &quot;hourly_rate&quot;: 28,&#xd;
+            &quot;duration_hours&quot;: 0.5,&#xd;
+            &quot;duration_minutes&quot;: 30,&#xd;
+            &quot;start_time&quot;: 7,&#xd;
+            &quot;end_time&quot;: 7.5,&#xd;
+            &quot;cost&quot;: 14&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Delivery Confirmation&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3381&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;G21 Operations Supervisor&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1288&quot;,&#xd;
+            &quot;hourly_rate&quot;: 35,&#xd;
+            &quot;duration_hours&quot;: 1.5,&#xd;
+            &quot;duration_minutes&quot;: 90,&#xd;
+            &quot;start_time&quot;: 7.5,&#xd;
+            &quot;end_time&quot;: 9,&#xd;
+            &quot;cost&quot;: 52.5&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+            &quot;task_id&quot;: &quot;3382&quot;,&#xd;
+            &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+            &quot;resource_id&quot;: &quot;1285&quot;,&#xd;
+            &quot;hourly_rate&quot;: 30,&#xd;
+            &quot;duration_hours&quot;: 0.75,&#xd;
+            &quot;duration_minutes&quot;: 45,&#xd;
+            &quot;start_time&quot;: 9,&#xd;
+            &quot;end_time&quot;: 9.75,&#xd;
+            &quot;cost&quot;: 22.5&#xd;
+        }&#xd;
+    ],&#xd;
+    &quot;network_diagram&quot;: {&#xd;
+        &quot;start&quot;: {&#xd;
+            &quot;type&quot;: &quot;start&quot;,&#xd;
+            &quot;label&quot;: &quot;Start&quot;,&#xd;
+            &quot;time&quot;: 0&#xd;
+        },&#xd;
+        &quot;stages&quot;: [&#xd;
+            {&#xd;
+                &quot;stage&quot;: 1,&#xd;
+                &quot;time&quot;: 0,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 5,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3373&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Submit Purchase Request&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Purchase Requester&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.25,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.25,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3375&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.75,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3380&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Procurement Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.5,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.5,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 1: 5 task(s) active at t=0.00h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 2,&#xd;
+                &quot;time&quot;: 0.25,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 4,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;progress&quot;: 25,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3375&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.75,&#xd;
+                        &quot;progress&quot;: 33.33333333333333,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 8.333333333333332,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3380&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Procurement Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.5,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.5,&#xd;
+                        &quot;progress&quot;: 50,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 2: 4 task(s) active at t=0.25h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 3,&#xd;
+                &quot;time&quot;: 0.5,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 3,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;progress&quot;: 50,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3375&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.75,&#xd;
+                        &quot;progress&quot;: 66.66666666666666,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 16.666666666666664,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 3: 3 task(s) active at t=0.50h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 4,&#xd;
+                &quot;time&quot;: 0.75,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 3,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;progress&quot;: 75,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 25,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3382&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0.75,&#xd;
+                        &quot;end_time&quot;: 1.5,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 4: 3 task(s) active at t=0.75h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 5,&#xd;
+                &quot;time&quot;: 1,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 3,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 33.33333333333333,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 2,&#xd;
+                        &quot;start_time&quot;: 1,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3382&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0.75,&#xd;
+                        &quot;end_time&quot;: 1.5,&#xd;
+                        &quot;progress&quot;: 33.33333333333333,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 5: 3 task(s) active at t=1.00h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 6,&#xd;
+                &quot;time&quot;: 1.5,&#xd;
+                &quot;execution_type&quot;: &quot;parallel&quot;,&#xd;
+                &quot;active_task_count&quot;: 2,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 50,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 2,&#xd;
+                        &quot;start_time&quot;: 1,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;progress&quot;: 25,&#xd;
+                        &quot;has_dependencies&quot;: false&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 6: 2 task(s) active at t=1.50h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;stage&quot;: 7,&#xd;
+                &quot;time&quot;: 3,&#xd;
+                &quot;execution_type&quot;: &quot;sequential&quot;,&#xd;
+                &quot;active_task_count&quot;: 1,&#xd;
+                &quot;tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_id&quot;: &quot;3381&quot;,&#xd;
+                        &quot;task_name&quot;: &quot;G21 Delivery Confirmation&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Operations Supervisor&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1.5,&#xd;
+                        &quot;start_time&quot;: 3,&#xd;
+                        &quot;end_time&quot;: 4.5,&#xd;
+                        &quot;progress&quot;: 0,&#xd;
+                        &quot;has_dependencies&quot;: true&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Stage 7: 1 task(s) active at t=3.00h&quot;&#xd;
+            }&#xd;
+        ],&#xd;
+        &quot;finish&quot;: {&#xd;
+            &quot;type&quot;: &quot;finish&quot;,&#xd;
+            &quot;label&quot;: &quot;Finish&quot;,&#xd;
+            &quot;time&quot;: 4.5&#xd;
+        }&#xd;
+    },&#xd;
+    &quot;parallel_execution&quot;: {&#xd;
+        &quot;enabled&quot;: false,&#xd;
+        &quot;execution_pattern&quot;: {&#xd;
+            &quot;total_tasks&quot;: 8,&#xd;
+            &quot;parallel_tasks_count&quot;: 0,&#xd;
+            &quot;sequential_tasks_count&quot;: 8,&#xd;
+            &quot;execution_mode&quot;: &quot;fully_sequential&quot;,&#xd;
+            &quot;unscheduled_tasks_count&quot;: 0,&#xd;
+            &quot;description&quot;: &quot;All tasks run sequentially (one at a time)&quot;&#xd;
+        },&#xd;
+        &quot;parallel_groups&quot;: [],&#xd;
+        &quot;sequential_tasks&quot;: [&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3373&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Submit Purchase Request&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;G21 Purchase Requester&quot;,&#xd;
+                &quot;duration_hours&quot;: 0.25,&#xd;
+                &quot;start_time&quot;: 0,&#xd;
+                &quot;end_time&quot;: 0.25,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;BPMN dependencies prevent parallelism: 3373&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                &quot;duration_hours&quot;: 1,&#xd;
+                &quot;start_time&quot;: 0,&#xd;
+                &quot;end_time&quot;: 1,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;BPMN dependencies prevent parallelism: 3373&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3375&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                &quot;duration_hours&quot;: 0.75,&#xd;
+                &quot;start_time&quot;: 0,&#xd;
+                &quot;end_time&quot;: 0.75,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;BPMN dependencies prevent parallelism: 3374, 3373&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                &quot;duration_hours&quot;: 3,&#xd;
+                &quot;start_time&quot;: 0,&#xd;
+                &quot;end_time&quot;: 3,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;BPMN dependencies prevent parallelism: 3374, 3378, 3375, 3373&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3380&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;G21 Procurement Officer&quot;,&#xd;
+                &quot;duration_hours&quot;: 0.5,&#xd;
+                &quot;start_time&quot;: 0,&#xd;
+                &quot;end_time&quot;: 0.5,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;BPMN dependencies prevent parallelism: 3380, 3373, 3379&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3382&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                &quot;duration_hours&quot;: 0.75,&#xd;
+                &quot;start_time&quot;: 0.75,&#xd;
+                &quot;end_time&quot;: 1.5,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;Must wait for dependencies: G21 Submit Purchase Request&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                &quot;duration_hours&quot;: 2,&#xd;
+                &quot;start_time&quot;: 1,&#xd;
+                &quot;end_time&quot;: 3,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;Must wait for dependencies: G21 Compliance Approval, G21 Finance Budget Check, G21 Submit Purchase Request, G21 Vendor Quote Collection&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3381&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Delivery Confirmation&quot;,&#xd;
+                &quot;resource_name&quot;: &quot;G21 Operations Supervisor&quot;,&#xd;
+                &quot;duration_hours&quot;: 1.5,&#xd;
+                &quot;start_time&quot;: 3,&#xd;
+                &quot;end_time&quot;: 4.5,&#xd;
+                &quot;has_dependencies&quot;: true,&#xd;
+                &quot;reason&quot;: &quot;Must wait for dependencies: G21 Compliance Approval, G21 Generate Purchase Order, G21 Submit Purchase Request, G21 Vendor Quote Collection&quot;&#xd;
+            }&#xd;
+        ],&#xd;
+        &quot;total_parallel_tasks&quot;: 0,&#xd;
+        &quot;total_sequential_tasks&quot;: 8,&#xd;
+        &quot;execution_steps&quot;: [&#xd;
+            {&#xd;
+                &quot;step&quot;: 1,&#xd;
+                &quot;time&quot;: 0,&#xd;
+                &quot;active_task_count&quot;: 1,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Submit Purchase Request&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Purchase Requester&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.25,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.25,&#xd;
+                        &quot;remaining_time&quot;: 0.25&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 1: 1 task(s) running in parallel at t=0.00h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 2,&#xd;
+                &quot;time&quot;: 0.25,&#xd;
+                &quot;active_task_count&quot;: 4,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Procurement Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.5,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.5,&#xd;
+                        &quot;remaining_time&quot;: 0.25&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.75,&#xd;
+                        &quot;remaining_time&quot;: 0.5&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;remaining_time&quot;: 0.75&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 2.75&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 2: 4 task(s) running in parallel at t=0.25h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 3,&#xd;
+                &quot;time&quot;: 0.5,&#xd;
+                &quot;active_task_count&quot;: 3,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 0.75,&#xd;
+                        &quot;remaining_time&quot;: 0.25&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;remaining_time&quot;: 0.5&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 2.5&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 3: 3 task(s) running in parallel at t=0.50h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 4,&#xd;
+                &quot;time&quot;: 0.75,&#xd;
+                &quot;active_task_count&quot;: 2,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 1,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 1,&#xd;
+                        &quot;remaining_time&quot;: 0.25&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 2.25&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 4: 2 task(s) running in parallel at t=0.75h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 5,&#xd;
+                &quot;time&quot;: 1,&#xd;
+                &quot;active_task_count&quot;: 2,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;G21 Finance Officer&quot;,&#xd;
+                        &quot;duration_hours&quot;: 0.75,&#xd;
+                        &quot;start_time&quot;: 0.75,&#xd;
+                        &quot;end_time&quot;: 1.5,&#xd;
+                        &quot;remaining_time&quot;: 0.5&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 2&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 5: 2 task(s) running in parallel at t=1.00h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 6,&#xd;
+                &quot;time&quot;: 1.5,&#xd;
+                &quot;active_task_count&quot;: 2,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                        &quot;duration_hours&quot;: 3,&#xd;
+                        &quot;start_time&quot;: 0,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 1.5&#xd;
+                    },&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 2,&#xd;
+                        &quot;start_time&quot;: 1,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 1.5&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 6: 2 task(s) running in parallel at t=1.50h&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;step&quot;: 7,&#xd;
+                &quot;time&quot;: 3,&#xd;
+                &quot;active_task_count&quot;: 1,&#xd;
+                &quot;active_tasks&quot;: [&#xd;
+                    {&#xd;
+                        &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                        &quot;resource_name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                        &quot;duration_hours&quot;: 2,&#xd;
+                        &quot;start_time&quot;: 1,&#xd;
+                        &quot;end_time&quot;: 3,&#xd;
+                        &quot;remaining_time&quot;: 0&#xd;
+                    }&#xd;
+                ],&#xd;
+                &quot;description&quot;: &quot;Step 7: 1 task(s) running in parallel at t=3.00h&quot;&#xd;
+            }&#xd;
+        ],&#xd;
+        &quot;total_steps&quot;: 7&#xd;
+    },&#xd;
+    &quot;constraints&quot;: {&#xd;
+        &quot;dependencies&quot;: [],&#xd;
+        &quot;resource_limitations&quot;: [&#xd;
+            &quot;G21 Purchase Requester: 8.0 hours/day&quot;,&#xd;
+            &quot;Quality Assurance Inspector: 8.0 hours/day&quot;,&#xd;
+            &quot;G21 Finance Officer: 8.0 hours/day&quot;,&#xd;
+            &quot;Order Entry Specialist: 8.0 hours/day&quot;,&#xd;
+            &quot;G21 Procurement Officer: 8.0 hours/day&quot;,&#xd;
+            &quot;G21 Operations Supervisor: 8.0 hours/day&quot;&#xd;
+        ],&#xd;
+        &quot;skill_requirements&quot;: [&#xd;
+            &quot;G21 Submit Purchase Request requires G21 Purchase Requester&quot;,&#xd;
+            &quot;G21 Manager Review requires Quality Assurance Inspector&quot;,&#xd;
+            &quot;G21 Finance Budget Check requires G21 Finance Officer&quot;,&#xd;
+            &quot;G21 Vendor Quote Collection requires Order Entry Specialist&quot;,&#xd;
+            &quot;G21 Compliance Approval requires Quality Assurance Inspector&quot;,&#xd;
+            &quot;G21 Generate Purchase Order requires G21 Procurement Officer&quot;,&#xd;
+            &quot;G21 Delivery Confirmation requires G21 Operations Supervisor&quot;,&#xd;
+            &quot;G21 Payment Processing requires G21 Finance Officer&quot;&#xd;
+        ]&#xd;
+    },&#xd;
+    &quot;risks&quot;: [&#xd;
+        {&#xd;
+            &quot;risk&quot;: &quot;Quality Degradation&quot;,&#xd;
+            &quot;probability&quot;: &quot;Medium&quot;,&#xd;
+            &quot;impact&quot;: &quot;High&quot;,&#xd;
+            &quot;mitigation&quot;: &quot;Implement quality checkpoints and random audits&quot;&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;risk&quot;: &quot;Staff Resistance to Change&quot;,&#xd;
+            &quot;probability&quot;: &quot;High&quot;,&#xd;
+            &quot;impact&quot;: &quot;Medium&quot;,&#xd;
+            &quot;mitigation&quot;: &quot;Involve staff in design, provide training, gradual rollout&quot;&#xd;
+        },&#xd;
+        {&#xd;
+            &quot;risk&quot;: &quot;Coordination Failures&quot;,&#xd;
+            &quot;probability&quot;: &quot;Low&quot;,&#xd;
+            &quot;impact&quot;: &quot;High&quot;,&#xd;
+            &quot;mitigation&quot;: &quot;Regular sync meetings and clear communication protocols&quot;&#xd;
+        }&#xd;
+    ],&#xd;
+    &quot;improvements&quot;: {&#xd;
+        &quot;time_efficiency&quot;: {&#xd;
+            &quot;improvement&quot;: &quot;0.0% faster&quot;,&#xd;
+            &quot;method&quot;: &quot;Parallel task execution&quot;,&#xd;
+            &quot;description&quot;: &quot;Running independent tasks simultaneously instead of sequentially reduces total process time&quot;&#xd;
+        },&#xd;
+        &quot;cost_efficiency&quot;: {&#xd;
+            &quot;total_savings&quot;: 93,&#xd;
+            &quot;total_savings_formatted&quot;: &quot;$93.00&quot;,&#xd;
+            &quot;breakdown&quot;: {&#xd;
+                &quot;job_resolution_savings&quot;: {&#xd;
+                    &quot;amount&quot;: 0,&#xd;
+                    &quot;amount_formatted&quot;: &quot;$0.00&quot;,&#xd;
+                    &quot;percentage&quot;: 0,&#xd;
+                    &quot;method&quot;: &quot;Removing redundant parallel job assignments&quot;,&#xd;
+                    &quot;description&quot;: &quot;When multiple jobs were assigned to a single task (working in parallel), we kept only the best-fit job(s) and removed redundant ones&quot;,&#xd;
+                    &quot;tasks_optimized&quot;: 0,&#xd;
+                    &quot;details&quot;: []&#xd;
+                },&#xd;
+                &quot;job_replacement_savings&quot;: {&#xd;
+                    &quot;amount&quot;: 93,&#xd;
+                    &quot;amount_formatted&quot;: &quot;$93.00&quot;,&#xd;
+                    &quot;percentage&quot;: 28.79,&#xd;
+                    &quot;method&quot;: &quot;Replacing jobs with cheaper qualified alternatives&quot;,&#xd;
+                    &quot;description&quot;: &quot;Finding jobs with lower hourly rates that still meet the required skill threshold (≥90% match)&quot;,&#xd;
+                    &quot;tasks_optimized&quot;: 3,&#xd;
+                    &quot;details&quot;: [&#xd;
+                        {&#xd;
+                            &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                            &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                            &quot;optimization_type&quot;: &quot;job_replacement&quot;,&#xd;
+                            &quot;savings&quot;: 25,&#xd;
+                            &quot;original_job&quot;: &quot;G21 Department Manager&quot;,&#xd;
+                            &quot;original_rate&quot;: 45,&#xd;
+                            &quot;new_job&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                            &quot;new_rate&quot;: 20,&#xd;
+                            &quot;explanation&quot;: &quot;Replaced &apos;G21 Department Manager&apos; ($45/hr) with cheaper qualified job &apos;Quality Assurance Inspector&apos; ($20/hr)&quot;&#xd;
+                        },&#xd;
+                        {&#xd;
+                            &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                            &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                            &quot;optimization_type&quot;: &quot;job_replacement&quot;,&#xd;
+                            &quot;savings&quot;: 18,&#xd;
+                            &quot;original_job&quot;: &quot;G21 Vendor Coordinator&quot;,&#xd;
+                            &quot;original_rate&quot;: 24,&#xd;
+                            &quot;new_job&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                            &quot;new_rate&quot;: 18,&#xd;
+                            &quot;explanation&quot;: &quot;Replaced &apos;G21 Vendor Coordinator&apos; ($24/hr) with cheaper qualified job &apos;Order Entry Specialist&apos; ($18/hr)&quot;&#xd;
+                        },&#xd;
+                        {&#xd;
+                            &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+                            &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                            &quot;optimization_type&quot;: &quot;job_replacement&quot;,&#xd;
+                            &quot;savings&quot;: 50,&#xd;
+                            &quot;original_job&quot;: &quot;G21 Department Manager&quot;,&#xd;
+                            &quot;original_rate&quot;: 45,&#xd;
+                            &quot;new_job&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                            &quot;new_rate&quot;: 20,&#xd;
+                            &quot;explanation&quot;: &quot;Replaced &apos;G21 Department Manager&apos; ($45/hr) with cheaper qualified job &apos;Quality Assurance Inspector&apos; ($20/hr)&quot;&#xd;
+                        }&#xd;
+                    ]&#xd;
+                }&#xd;
+            }&#xd;
+        },&#xd;
+        &quot;resource_utilization&quot;: {&#xd;
+            &quot;improvement&quot;: &quot;Improved&quot;,&#xd;
+            &quot;method&quot;: &quot;Parallel execution and skill-based assignment&quot;,&#xd;
+            &quot;description&quot;: &quot;Resources are utilized more efficiently through parallel task execution and matching tasks to specialists with the best skill fit&quot;&#xd;
+        },&#xd;
+        &quot;process_flexibility&quot;: {&#xd;
+            &quot;improvement&quot;: &quot;Enhanced&quot;,&#xd;
+            &quot;method&quot;: &quot;1:1 task-job relationship&quot;,&#xd;
+            &quot;description&quot;: &quot;Clear accountability with each task assigned to exactly one qualified job, making the process easier to manage and scale&quot;&#xd;
+        },&#xd;
+        &quot;summary&quot;: {&#xd;
+            &quot;time_saved&quot;: &quot;0.0%&quot;,&#xd;
+            &quot;cost_saved&quot;: &quot;$93.00&quot;,&#xd;
+            &quot;optimization_methods&quot;: [&#xd;
+                &quot;Job replacement: found cheaper alternatives ($93.00 saved)&quot;&#xd;
+            ]&#xd;
+        }&#xd;
+    },&#xd;
+    &quot;job_resolution&quot;: {&#xd;
+        &quot;enabled&quot;: true,&#xd;
+        &quot;description&quot;: &quot;Multi-job tasks have been resolved to maintain 1:1 task-job relationship&quot;,&#xd;
+        &quot;summary&quot;: {&#xd;
+            &quot;total_tasks_analyzed&quot;: 8,&#xd;
+            &quot;single_job_tasks&quot;: 8,&#xd;
+            &quot;best_fit_resolved&quot;: 0,&#xd;
+            &quot;split_into_subtasks&quot;: 0,&#xd;
+            &quot;total_sub_tasks_created&quot;: 0,&#xd;
+            &quot;total_jobs_removed&quot;: 0,&#xd;
+            &quot;best_fit_threshold&quot;: &quot;90%&quot;&#xd;
+        },&#xd;
+        &quot;cost_savings&quot;: {&#xd;
+            &quot;before_resolution_cost&quot;: 323,&#xd;
+            &quot;after_resolution_cost&quot;: 323,&#xd;
+            &quot;total_savings&quot;: 0,&#xd;
+            &quot;savings_percentage&quot;: 0,&#xd;
+            &quot;calculation_method&quot;: &quot;Sum of (all assigned jobs hourly rates × task duration) vs (kept job hourly rate × task duration)&quot;&#xd;
+        },&#xd;
+        &quot;resolutions&quot;: [&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3373,&#xd;
+                &quot;task_name&quot;: &quot;G21 Submit Purchase Request&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 4.5,&#xd;
+                    &quot;after_cost&quot;: 4.5,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 0.25&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3374,&#xd;
+                &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 45,&#xd;
+                    &quot;after_cost&quot;: 45,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 1&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3375,&#xd;
+                &quot;task_name&quot;: &quot;G21 Finance Budget Check&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 22.5,&#xd;
+                    &quot;after_cost&quot;: 22.5,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 0.75&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3378,&#xd;
+                &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 72,&#xd;
+                    &quot;after_cost&quot;: 72,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 3&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3379,&#xd;
+                &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 90,&#xd;
+                    &quot;after_cost&quot;: 90,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 2&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3380,&#xd;
+                &quot;task_name&quot;: &quot;G21 Generate Purchase Order&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 14,&#xd;
+                    &quot;after_cost&quot;: 14,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 0.5&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3381,&#xd;
+                &quot;task_name&quot;: &quot;G21 Delivery Confirmation&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 52.5,&#xd;
+                    &quot;after_cost&quot;: 52.5,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 1.5&#xd;
+                }&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: 3382,&#xd;
+                &quot;task_name&quot;: &quot;G21 Payment Processing&quot;,&#xd;
+                &quot;resolution&quot;: &quot;single_job&quot;,&#xd;
+                &quot;reason&quot;: &quot;Task already has single job assigned&quot;,&#xd;
+                &quot;cost_analysis&quot;: {&#xd;
+                    &quot;before_cost&quot;: 22.5,&#xd;
+                    &quot;after_cost&quot;: 22.5,&#xd;
+                    &quot;savings&quot;: 0,&#xd;
+                    &quot;task_duration_hours&quot;: 0.75&#xd;
+                }&#xd;
+            }&#xd;
+        ]&#xd;
+    },&#xd;
+    &quot;cost_optimization&quot;: {&#xd;
+        &quot;enabled&quot;: true,&#xd;
+        &quot;description&quot;: &quot;Jobs have been replaced with cheaper alternatives that meet skill requirements&quot;,&#xd;
+        &quot;summary&quot;: {&#xd;
+            &quot;original_total_cost&quot;: 323,&#xd;
+            &quot;optimized_total_cost&quot;: 230,&#xd;
+            &quot;total_savings&quot;: 93,&#xd;
+            &quot;savings_percentage&quot;: 28.79,&#xd;
+            &quot;tasks_analyzed&quot;: 8,&#xd;
+            &quot;tasks_optimized&quot;: 3,&#xd;
+            &quot;skill_match_threshold&quot;: &quot;90%&quot;&#xd;
+        },&#xd;
+        &quot;replacements&quot;: [&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3374&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Manager Review&quot;,&#xd;
+                &quot;original_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1284,&#xd;
+                    &quot;name&quot;: &quot;G21 Department Manager&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 45&#xd;
+                },&#xd;
+                &quot;new_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1266,&#xd;
+                    &quot;name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 20&#xd;
+                },&#xd;
+                &quot;task_duration_hours&quot;: 1,&#xd;
+                &quot;cost_savings&quot;: 25,&#xd;
+                &quot;reason&quot;: &quot;Found cheaper qualified job: $20/hr vs $45/hr&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3378&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Vendor Quote Collection&quot;,&#xd;
+                &quot;original_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1287,&#xd;
+                    &quot;name&quot;: &quot;G21 Vendor Coordinator&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 24&#xd;
+                },&#xd;
+                &quot;new_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1262,&#xd;
+                    &quot;name&quot;: &quot;Order Entry Specialist&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 18&#xd;
+                },&#xd;
+                &quot;task_duration_hours&quot;: 3,&#xd;
+                &quot;cost_savings&quot;: 18,&#xd;
+                &quot;reason&quot;: &quot;Found cheaper qualified job: $18/hr vs $24/hr&quot;&#xd;
+            },&#xd;
+            {&#xd;
+                &quot;task_id&quot;: &quot;3379&quot;,&#xd;
+                &quot;task_name&quot;: &quot;G21 Compliance Approval&quot;,&#xd;
+                &quot;original_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1284,&#xd;
+                    &quot;name&quot;: &quot;G21 Department Manager&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 45&#xd;
+                },&#xd;
+                &quot;new_job&quot;: {&#xd;
+                    &quot;job_id&quot;: 1266,&#xd;
+                    &quot;name&quot;: &quot;Quality Assurance Inspector&quot;,&#xd;
+                    &quot;hourlyRate&quot;: 20&#xd;
+                },&#xd;
+                &quot;task_duration_hours&quot;: 2,&#xd;
+                &quot;cost_savings&quot;: 50,&#xd;
+                &quot;reason&quot;: &quot;Found cheaper qualified job: $20/hr vs $45/hr&quot;&#xd;
+            }&#xd;
+        ]&#xd;
+    }&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer">
+            <stringProp name="ConstantTimer.delay">5000</stringProp>
+          </ConstantTimer>
+          <hashTree/>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Cookie</stringProp>
+                <stringProp name="Header.value">access_token=${__P(global_token)}</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+      <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="false">
+        <collectionProp name="HeaderManager.headers">
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">Authorization</stringProp>
+            <stringProp name="Header.value">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEyMiwiZW1haWwiOiIwMS0xMzEyMzItMDUzQGNyeXN0YWxzeXN0ZW0uY29tIiwicm9sZSI6Ik5PUk1BTF9VU0VSIiwibmFtZSI6IjAxLTEzMTIzMi0wNTMiLCJpYXQiOjE3Nzg4NTY2MjIsImV4cCI6MTc3OTQ2MTQyMn0.MqYNOy2Zf4NIndjtkDqtJO3FxOl76yJF_zWm2vSUP-E</stringProp>
+          </elementProp>
+        </collectionProp>
+      </HeaderManager>
+      <hashTree/>
+      <ResultCollector guiclass="StatVisualizer" testclass="ResultCollector" testname="Aggregate Report">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <SetupThreadGroup guiclass="SetupThreadGroupGui" testclass="SetupThreadGroup" testname="setUp Thread Group">
+        <intProp name="ThreadGroup.num_threads">21</intProp>
+        <intProp name="ThreadGroup.ramp_time">5</intProp>
+        <longProp name="ThreadGroup.duration">120</longProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <intProp name="LoopController.loops">-1</intProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </SetupThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Stress Test">
+          <stringProp name="HTTPSampler.domain">crystalsystemcms-production.up.railway.app</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/api/auth/login</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+  &quot;email&quot;: &quot;01-131232-053@crystalsystem.com&quot;,&#xd;
+  &quot;password&quot;: &quot;01-131232-053&quot;&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 PostProcessor">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">// Fetch the local variable extracted by your JSON Extractor
+String token = vars.get(&quot;local_token&quot;);
+
+// Save it into JMeter&apos;s global properties object
+if (token != null) {
+    props.put(&quot;global_token&quot;, token);
+} else {
+    log.error(&quot;Failed to find &apos;local_token&apos;. Check your JSON Extractor paths.&quot;);
+}</stringProp>
+          </JSR223PostProcessor>
+          <hashTree/>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Regular Expression Extractor">
+            <stringProp name="RegexExtractor.useHeaders">true</stringProp>
+            <stringProp name="RegexExtractor.refname">local_token</stringProp>
+            <stringProp name="RegexExtractor.regex">access_token=([^;]+)</stringProp>
+            <stringProp name="RegexExtractor.template">1</stringProp>
+            <stringProp name="RegexExtractor.default">TOKEN_NOT_FOUND</stringProp>
+            <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
+            <stringProp name="RegexExtractor.match_number">1</stringProp>
+          </RegexExtractor>
+          <hashTree/>
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Data Set Config">
+          <stringProp name="delimiter">,</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="filename">/Users/talha/Downloads/users.csv</stringProp>
+          <boolProp name="ignoreFirstLine">false</boolProp>
+          <boolProp name="quotedData">false</boolProp>
+          <boolProp name="recycle">true</boolProp>
+          <stringProp name="shareMode">shareMode.all</stringProp>
+          <boolProp name="stopThread">false</boolProp>
+          <stringProp name="variableNames">email, password</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+      </hashTree>
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
